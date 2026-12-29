@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daily Animal Video's Clips.</title>
+    <title>Animal.lovers..</title>
     <style>
         :root {
             --primary: #007bff; 
@@ -37,6 +37,7 @@
             display: flex; justify-content: center; align-items: center;
             border: 1px solid #333;
             cursor: pointer;
+            overflow: hidden;
         }
 
         .center-wrapper {
@@ -101,6 +102,7 @@
         .player-bar {
             position: absolute; bottom: 0; width: 100%;
             height: 5px; background: rgba(255,255,255,0.2);
+            z-index: 12;
         }
         .player-bar-fill {
             width: 0%; height: 100%; background: var(--primary);
@@ -108,23 +110,33 @@
         }
 
         .video-controls {
-            position: absolute; bottom: 0; width: 100%;
+            position: absolute; bottom: 5px; width: 100%;
             padding: 15px 20px; box-sizing: border-box;
             background: linear-gradient(transparent, rgba(0,0,0,0.9));
             display: flex; justify-content: space-between;
             font-size: 13px; color: #ddd;
+            z-index: 10;
         }
 
-        .status-area { margin-top: 45px; text-align: center; }
+        .status-area { margin-top: 20px; text-align: center; }
         .status-text { font-size: 14px; color: #777; font-weight: 500; }
+        .status-text.blink-red {
+            color: #ff3b30;
+            font-weight: 700;
+            animation: blinkRed 0.9s infinite;
+        }
 
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes blinkRed {
+            0%, 100% { opacity: 1; text-shadow: 0 0 10px rgba(255, 59, 48, 0.7); }
+            50% { opacity: 0.2; text-shadow: none; }
+        }
     </style>
 </head>
 <body oncontextmenu="return false;">
 
     <div class="main-container">
-        <div class="video-screen" onclick="redirectToAd()">
+        <div class="video-screen" role="button" tabindex="0" aria-label="Open video" onclick="redirectToAd()" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); redirectToAd(); }">
             <div class="watermark">STREAMING PRO</div>
             
             <div class="center-wrapper">
@@ -146,14 +158,13 @@
         </div>
 
         <div class="status-area">
-            <div class="status-text" id="statusLabel">Menghubungkan ke server...</div>
+            <div class="status-text" id="statusLabel">Click the video box to continue...</div>
         </div>
     </div>
 
     <script>
-        // Konfigurasi
         const targetUrl = "https://uplcm.com/4/12184714";
-        const loadingDuration = 4000; // DIUBAH MENJADI 4 DETIK (4000ms)
+        const loadingDuration = 4000;
 
         const barFill = document.getElementById('barFill');
         const statusLabel = document.getElementById('statusLabel');
@@ -167,7 +178,7 @@
         function formatTime(s) {
             const m = Math.floor(s / 60);
             const sec = Math.floor(s % 60);
-            return m + ":" + (sec < 10 ? '0'+sec : sec);
+            return m + ":" + (sec < 10 ? '0' + sec : sec);
         }
 
         function autoStartLoading() {
@@ -179,20 +190,21 @@
 
                 barFill.style.width = percent + '%';
                 percentText.innerText = Math.floor(percent) + '%';
-                
-                // Mengatur tampilan waktu durasi palsu
                 currentTime.innerText = formatTime((percent / 100) * 15);
 
-                // Perubahan label status berdasarkan persentase
-                if (percent < 30) statusLabel.innerText = "Menghubungkan ke server media...";
-                else if (percent < 70) statusLabel.innerText = "Mengunduh paket data HD (1080p)...";
-                else statusLabel.innerText = "Membuka enkripsi konten video...";
+                if (percent < 30) {
+                    statusLabel.innerText = "Connecting to media server...";
+                } else if (percent < 70) {
+                    statusLabel.innerText = "Downloading HD data package (1080p)...";
+                } else if (percent < 100) {
+                    statusLabel.innerText = "Decrypting video content...";
+                } else {
+                    statusLabel.innerText = "Ready — click the video box to open.";
+                    statusLabel.classList.add('blink-red');
+                }
 
                 if (elapsed < loadingDuration) {
                     requestAnimationFrame(frame);
-                } else {
-                    // Pengalihan otomatis tepat setelah 4 detik
-                    window.location.href = targetUrl;
                 }
             }
             requestAnimationFrame(frame);
@@ -200,23 +212,22 @@
 
         window.onload = autoStartLoading;
 
-        // Proteksi klik kanan dan tombol inspeksi
         document.addEventListener('contextmenu', e => e.preventDefault());
         document.onkeydown = e => {
             if (e.keyCode == 123 || (e.ctrlKey && (e.keyCode == 85 || e.shiftKey && (e.keyCode == 73)))) return false;
         };
     </script>
-     <!-- Histats.com  START  (aync)-->
-<script type="text/javascript">var _Hasync= _Hasync|| [];
-_Hasync.push(['Histats.start', '1,4626895,4,0,0,0,00010000']);
-_Hasync.push(['Histats.fasi', '1']);
-_Hasync.push(['Histats.track_hits', '']);
-(function() {
-var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
-hs.src = ('//s10.histats.com/js15_as.js');
-(document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
-})();</script>
-<noscript><a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?4626895&101" alt="" border="0"></a></noscript>
-<!-- Histats.com  END  -->
+    <!-- Histats.com  START  (aync)-->
+    <script type="text/javascript">var _Hasync= _Hasync|| [];
+    _Hasync.push(['Histats.start', '1,4626895,4,0,0,0,00010000']);
+    _Hasync.push(['Histats.fasi', '1']);
+    _Hasync.push(['Histats.track_hits', '']);
+    (function() {
+    var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
+    hs.src = ('//s10.histats.com/js15_as.js');
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+    })();</script>
+    <noscript><a href="/" target="_blank"><img src="//sstatic1.histats.com/0.gif?4626895&101" alt="" border="0"></a></noscript>
+    <!-- Histats.com  END  -->
 </body>
 </html>
